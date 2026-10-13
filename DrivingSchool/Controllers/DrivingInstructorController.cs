@@ -33,7 +33,6 @@ namespace DrivingSchool.Controllers
                     Name = drivingInstructor.Name,
                     Email = drivingInstructor.Email,
                     PhoneNumber = drivingInstructor.PhoneNumber,
-                    Address = drivingInstructor.Address,
                     Category = drivingInstructor.Category
                 });
             }
@@ -55,8 +54,7 @@ namespace DrivingSchool.Controllers
                 Id = drivingInstructor.Id,
                 Name = drivingInstructor.Name,                
                 Email = drivingInstructor.Email,
-                PhoneNumber = drivingInstructor.PhoneNumber,                
-                Address = drivingInstructor.Address,
+                PhoneNumber = drivingInstructor.PhoneNumber,
                 Category = drivingInstructor.Category,
                 RegisteredOn = drivingInstructor.RegisteredOn
             };
@@ -79,7 +77,7 @@ namespace DrivingSchool.Controllers
                     Name = model.Name,                    
                     Email = model.Email,
                     PhoneNumber = model.PhoneNumber,
-                    Address = model.Address,
+                    Category = model.Category,
                     RegisteredOn = DateTime.Now,
                     IsGoneOff = false
                 };
@@ -106,7 +104,7 @@ namespace DrivingSchool.Controllers
                 Name = drivingInstructor.Name,                
                 Email = drivingInstructor.Email,
                 PhoneNumber = drivingInstructor.PhoneNumber,
-                Address = drivingInstructor.Address
+                Category = drivingInstructor.Category
             };
 
             return View(model);
@@ -132,7 +130,7 @@ namespace DrivingSchool.Controllers
                 drivingInstructor.Name = model.Name;
                 drivingInstructor.Email = model.Email;
                 drivingInstructor.PhoneNumber = model.PhoneNumber;
-                drivingInstructor.Address = model.Address;
+                drivingInstructor.Category = model.Category;
                 await context.SaveChangesAsync();
 
                 return RedirectToAction(nameof(Index));

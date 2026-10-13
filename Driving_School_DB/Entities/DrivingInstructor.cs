@@ -22,8 +22,6 @@ namespace Driving_School_DB.Entities
         [Phone]
         public string PhoneNumber { get; set; }
         [Required]
-        public string Address { get; set; }
-        [Required]
         public Categories Category { get; set; }
         public DateTime RegisteredOn { get; set; }
         public bool IsGoneOff { get; set; }

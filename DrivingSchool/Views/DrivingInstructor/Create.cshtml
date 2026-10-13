@@ -26,13 +26,6 @@
     <br />
     <br />
 
-    <label>Address:</label>
-    <input asp-for="Address" />
-    <span asp-validation-for="Address"></span>
-
-    <br />
-    <br />
-
     <label>Category:</label>
     <select asp-for="Category" asp-items="Html.GetEnumSelectList<Categories>()" class="form-control">
         <option value="">-- Select category --</option>
