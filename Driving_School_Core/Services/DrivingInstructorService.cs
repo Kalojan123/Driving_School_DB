@@ -50,7 +50,7 @@ namespace Driving_School_Core.Services
 
         public async Task<DrivingInstructor?> GetDrivingInstructorByIdAsync(int id)
         {
-            return await _context.DrivingInstructors.FindAsync(id);
+            return await _context.DrivingInstructors.Include(d => d.Clients).FirstOrDefaultAsync(x => x.Id == id);
         }
         public async Task UpdateDrivingInstructorAsync(DrivingInstructor drivingInstructor)
         {

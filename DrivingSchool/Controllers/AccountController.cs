@@ -9,7 +9,7 @@ namespace DrivingSchool.Controllers
     {
         private readonly SignInManager<User> signInManager;
         private readonly UserManager<User> userManager;
-        public AccountController(SignInManager<User> signInManager, UserManager<User> userManager)
+        public AccountController(SignInManager<User> signInManager, UserManager<User> userManager) 
         {
             this.signInManager = signInManager;
             this.userManager = userManager;

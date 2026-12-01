@@ -53,7 +53,8 @@ namespace DrivingSchool.Controllers
                 PhoneNumber = drivingInstructor.PhoneNumber,                
                 Address = drivingInstructor.Address,
                 Category = drivingInstructor.Category,
-                RegisteredOn = drivingInstructor.RegisteredOn
+                RegisteredOn = drivingInstructor.RegisteredOn,
+                ClientsNames = string.Join(", ",drivingInstructor.Clients.Select(c => c.FirstName + " " + c.LastName))
             };
 
             return View(model);
