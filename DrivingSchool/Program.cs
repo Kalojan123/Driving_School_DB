@@ -1,6 +1,8 @@
 using Driving_School_Core.Interfaces;
 using Driving_School_Core.Services;
 using Driving_School_DB;
+using Driving_School_DB.Entities;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace DrivingSchool
@@ -16,6 +18,7 @@ namespace DrivingSchool
             builder.Services.AddDbContext<DrivingSchoolDbContext>(options =>
             options.UseSqlServer(
             builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddIdentity<User, IdentityRole<Guid>>().AddEntityFrameworkStores<DrivingSchoolDbContext>().AddDefaultTokenProviders();
             builder.Services.AddScoped<IDrivingInstructorService, DrivingInstructorService>();
             builder.Services.AddScoped<IClientService, ClientService>();
             builder.Services.AddScoped<ICarService, CarService>();
@@ -34,7 +37,7 @@ namespace DrivingSchool
             app.UseStaticFiles();
 
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapControllerRoute(

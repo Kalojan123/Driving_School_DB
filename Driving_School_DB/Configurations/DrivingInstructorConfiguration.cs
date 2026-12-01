@@ -19,6 +19,7 @@ namespace Driving_School_DB.Configurations
             builder.Property(d => d.PhoneNumber).IsRequired();
             builder.Property(d => d.Address).IsRequired();
             builder.Property(d => d.Category).IsRequired();
+            builder.HasOne(u => u.User).WithOne(d => d.DrivingInstructor).HasForeignKey<DrivingInstructor>(d => d.UserId).OnDelete(DeleteBehavior.Restrict);
             builder.HasData(
                 new DrivingInstructor{
                     Id = 1,

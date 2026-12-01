@@ -1,5 +1,7 @@
 ﻿using Driving_School_DB.Configurations;
 using Driving_School_DB.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -9,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Driving_School_DB
 {
-    public class DrivingSchoolDbContext : DbContext
+    public class DrivingSchoolDbContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
     {
         public DrivingSchoolDbContext(DbContextOptions<DrivingSchoolDbContext> options) : base(options)
         {
@@ -25,6 +27,7 @@ namespace Driving_School_DB
             modelBuilder.ApplyConfiguration(new ClientConfiguration());
             modelBuilder.ApplyConfiguration(new CarConfiguration());
             modelBuilder.ApplyConfiguration(new DrivingInstructorsCarsConfiguration());
+            modelBuilder.ApplyConfiguration(new UserConfiguration());
         }
     }
 }

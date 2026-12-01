@@ -19,6 +19,7 @@ namespace Driving_School_DB.Configurations
             builder.Property(c => c.Email).IsRequired();
             builder.Property(c => c.PhoneNumber).IsRequired();
             builder.HasOne(d => d.DrivingInstructor).WithMany(h => h.Clients).HasForeignKey(h => h.DrivingInstructorId).OnDelete(DeleteBehavior.Restrict);
+            builder.HasOne(u => u.User).WithOne(c => c.Client).HasForeignKey<Client>(d => d.UserId).OnDelete(DeleteBehavior.Restrict);
             builder.HasData(
                 new Client
                 {
