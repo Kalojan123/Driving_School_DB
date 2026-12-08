@@ -1,4 +1,5 @@
-﻿using Driving_School_DB.Enums;
+﻿using Driving_School_DB.Entities;
+using Driving_School_DB.Enums;
 using System.ComponentModel.DataAnnotations;
 
 namespace DrivingSchool.ViewModels.DrivingInstructor
@@ -11,5 +12,6 @@ namespace DrivingSchool.ViewModels.DrivingInstructor
         public string PhoneNumber { get; set; }
         public Categories Category { get; set; }
         public DateTime RegisteredOn { get; set; }
+        public string ClientsNames { get; set; }
     }
 }

@@ -50,7 +50,7 @@
                 </label>
 
                 <select asp-for="DrivingInstructorId"
-                        asp-items="ViewBag.DrivingInstructor"
+                        asp-items="ViewBag.DrivingInstructors"
                         class="form-control">
                 </select>
 
@@ -60,12 +60,9 @@
             </div>
 
             <br />
+            <br />
 
-            <div class="form-group">
-                <input type="submit"
-                       value="Save"
-                       class="btn btn-primary" />
-            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
 
         </form>
 

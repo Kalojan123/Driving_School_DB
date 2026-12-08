@@ -16,6 +16,10 @@ namespace DrivingSchool.ViewModels.DrivingInstructor
         [Phone(ErrorMessage = "Invalid phone number!")]
         public string PhoneNumber { get; set; }
         [Required(ErrorMessage = "Category is required!")]
+<<<<<<< HEAD
         public Categories Category { get; set; }
+=======
+        public Categories? Category { get; set; }
+>>>>>>> 0913d1eadbfc2abc1cbf24024c2809c973001b07
     }
 }

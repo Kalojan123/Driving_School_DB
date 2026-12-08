@@ -1,4 +1,5 @@
-﻿using Driving_School_DB;
+﻿using Driving_School_Core.Interfaces;
+using Driving_School_DB;
 using Driving_School_DB.Entities;
 using DrivingSchool.ViewModels.DrivingInstructor;
 using Microsoft.AspNetCore.Mvc;
@@ -8,20 +9,14 @@ namespace DrivingSchool.Controllers
 {
     public class DrivingInstructorController : Controller
     {
-        private readonly DrivingSchoolDbContext context;
-
-        public DrivingInstructorController(DrivingSchoolDbContext context)
+        private readonly IDrivingInstructorService _drivingInstructorService;
+        public DrivingInstructorController(IDrivingInstructorService drivingInstructorService)
         {
-            this.context = context;
+            _drivingInstructorService = drivingInstructorService;
         }
-
-
-
         public async Task<IActionResult> Index()
         {
-            var drivingInstructors = await context.DrivingInstructors
-                .Where(h => !h.IsGoneOff)
-                .ToListAsync();
+            var drivingInstructors = await _drivingInstructorService.GetAllDrivingInstructorsAsync();
 
             var model = new List<IndexVM>();
 
@@ -42,7 +37,7 @@ namespace DrivingSchool.Controllers
 
         public async Task<IActionResult> Details(int id)
         {
-            var drivingInstructor = await context.DrivingInstructors.FindAsync(id);
+            var drivingInstructor = await _drivingInstructorService.GetDrivingInstructorByIdAsync(id);
 
             if (drivingInstructor == null)
             {
@@ -56,7 +51,8 @@ namespace DrivingSchool.Controllers
                 Email = drivingInstructor.Email,
                 PhoneNumber = drivingInstructor.PhoneNumber,
                 Category = drivingInstructor.Category,
-                RegisteredOn = drivingInstructor.RegisteredOn
+                RegisteredOn = drivingInstructor.RegisteredOn,
+                ClientsNames = string.Join(", ",drivingInstructor.Clients.Select(c => c.FirstName + " " + c.LastName))
             };
 
             return View(model);
@@ -77,14 +73,17 @@ namespace DrivingSchool.Controllers
                     Name = model.Name,                    
                     Email = model.Email,
                     PhoneNumber = model.PhoneNumber,
+<<<<<<< HEAD
                     Category = model.Category,
+=======
+                    Address = model.Address,
+                    Category = (Driving_School_DB.Enums.Categories)model.Category,
+>>>>>>> 0913d1eadbfc2abc1cbf24024c2809c973001b07
                     RegisteredOn = DateTime.Now,
                     IsGoneOff = false
                 };
 
-                context.DrivingInstructors.Add(drivingInstructor);
-                await context.SaveChangesAsync();
-
+                await _drivingInstructorService.AddDrivingInstructorAsync(drivingInstructor);
                 return RedirectToAction(nameof(Index));
             }
 
@@ -93,7 +92,7 @@ namespace DrivingSchool.Controllers
 
         public async Task<IActionResult> Edit(int id)
         {
-            var drivingInstructor = await context.DrivingInstructors.FindAsync(id);
+            var drivingInstructor = await _drivingInstructorService.GetDrivingInstructorByIdAsync(id);
             if (drivingInstructor == null)
             {
                 return NotFound();
@@ -104,6 +103,10 @@ namespace DrivingSchool.Controllers
                 Name = drivingInstructor.Name,                
                 Email = drivingInstructor.Email,
                 PhoneNumber = drivingInstructor.PhoneNumber,
+<<<<<<< HEAD
+=======
+                Address = drivingInstructor.Address,
+>>>>>>> 0913d1eadbfc2abc1cbf24024c2809c973001b07
                 Category = drivingInstructor.Category
             };
 
@@ -120,7 +123,7 @@ namespace DrivingSchool.Controllers
 
             if (ModelState.IsValid)
             {
-                var drivingInstructor = await context.DrivingInstructors.FindAsync(id);
+                var drivingInstructor = await _drivingInstructorService.GetDrivingInstructorByIdAsync(id);
 
                 if (drivingInstructor == null)
                 {
@@ -130,8 +133,14 @@ namespace DrivingSchool.Controllers
                 drivingInstructor.Name = model.Name;
                 drivingInstructor.Email = model.Email;
                 drivingInstructor.PhoneNumber = model.PhoneNumber;
+<<<<<<< HEAD
                 drivingInstructor.Category = model.Category;
                 await context.SaveChangesAsync();
+=======
+                drivingInstructor.Address = model.Address;
+                drivingInstructor.Category = (Driving_School_DB.Enums.Categories)model.Category;
+                await _drivingInstructorService.UpdateDrivingInstructorAsync(drivingInstructor);
+>>>>>>> 0913d1eadbfc2abc1cbf24024c2809c973001b07
 
                 return RedirectToAction(nameof(Index));
             }
@@ -141,7 +150,7 @@ namespace DrivingSchool.Controllers
 
         public async Task<IActionResult> Delete(int id)
         {
-            var drivingInstructor = await context.DrivingInstructors.FindAsync(id);
+            var drivingInstructor = await _drivingInstructorService.GetDrivingInstructorByIdAsync(id);
 
             if (drivingInstructor == null)
             {
@@ -161,16 +170,16 @@ namespace DrivingSchool.Controllers
         [ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var drivingInstructor = await context.DrivingInstructors.FindAsync(id);
-
-            if (drivingInstructor != null)
+            try
             {
-                drivingInstructor.IsGoneOff = true;
-
-                await context.SaveChangesAsync();
+                await _drivingInstructorService.DeleteDrivingInstructorAsync(id);
+                return RedirectToAction(nameof(Index));
             }
-
-            return RedirectToAction(nameof(Index));
+            catch (InvalidOperationException ex)
+            {
+                TempData["ErrorMessage"] = ex.Message;
+                return RedirectToAction(nameof(Index));
+            }
         }
     }
 }
