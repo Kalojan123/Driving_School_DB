@@ -191,24 +191,22 @@ namespace Driving_School_DB.Migrations
                         new
                         {
                             Id = 1,
-                            Address = "123 Main St",
                             Category = 5,
                             Email = "email@mail.com",
                             IsGoneOff = false,
                             Name = "John Doe",
                             PhoneNumber = "1234567890",
-                            RegisteredOn = new DateTime(2026, 12, 1, 8, 20, 50, 593, DateTimeKind.Local).AddTicks(7941)
+                            RegisteredOn = new DateTime(2026, 12, 8, 15, 6, 43, 891, DateTimeKind.Local).AddTicks(874)
                         },
                         new
                         {
                             Id = 2,
-                            Address = "456 Elm St",
                             Category = 4,
                             Email = "mail@email.com",
                             IsGoneOff = false,
                             Name = "Jane Smith",
                             PhoneNumber = "0987654321",
-                            RegisteredOn = new DateTime(2026, 12, 1, 8, 20, 50, 593, DateTimeKind.Local).AddTicks(8007)
+                            RegisteredOn = new DateTime(2026, 12, 8, 15, 6, 43, 891, DateTimeKind.Local).AddTicks(921)
                         });
                 });
 

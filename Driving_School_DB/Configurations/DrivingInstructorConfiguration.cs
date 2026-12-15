@@ -17,7 +17,6 @@ namespace Driving_School_DB.Configurations
             builder.Property(d => d.Name).IsRequired().HasMaxLength(30);
             builder.Property(d => d.Email).IsRequired();
             builder.Property(d => d.PhoneNumber).IsRequired();
-            builder.Property(d => d.Address).IsRequired();
             builder.Property(d => d.Category).IsRequired();
             builder.HasOne(u => u.User).WithOne(d => d.DrivingInstructor).HasForeignKey<DrivingInstructor>(d => d.UserId).OnDelete(DeleteBehavior.Restrict);
             builder.HasData(
@@ -26,7 +25,6 @@ namespace Driving_School_DB.Configurations
                     Name = "John Doe",
                     Email = "email@mail.com",
                     PhoneNumber = "1234567890",
-                    Address = "123 Main St",
                     Category = Enums.Categories.B,
                     RegisteredOn = DateTime.Now,
                     IsGoneOff = false
@@ -37,7 +35,6 @@ namespace Driving_School_DB.Configurations
                     Name = "Jane Smith",
                     Email = "mail@email.com",
                     PhoneNumber = "0987654321",
-                    Address = "456 Elm St",
                     Category = Enums.Categories.A,
                     RegisteredOn = DateTime.Now,
                     IsGoneOff = false

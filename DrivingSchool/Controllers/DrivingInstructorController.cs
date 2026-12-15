@@ -73,12 +73,7 @@ namespace DrivingSchool.Controllers
                     Name = model.Name,                    
                     Email = model.Email,
                     PhoneNumber = model.PhoneNumber,
-<<<<<<< HEAD
-                    Category = model.Category,
-=======
-                    Address = model.Address,
                     Category = (Driving_School_DB.Enums.Categories)model.Category,
->>>>>>> 0913d1eadbfc2abc1cbf24024c2809c973001b07
                     RegisteredOn = DateTime.Now,
                     IsGoneOff = false
                 };
@@ -103,10 +98,6 @@ namespace DrivingSchool.Controllers
                 Name = drivingInstructor.Name,                
                 Email = drivingInstructor.Email,
                 PhoneNumber = drivingInstructor.PhoneNumber,
-<<<<<<< HEAD
-=======
-                Address = drivingInstructor.Address,
->>>>>>> 0913d1eadbfc2abc1cbf24024c2809c973001b07
                 Category = drivingInstructor.Category
             };
 
@@ -133,15 +124,9 @@ namespace DrivingSchool.Controllers
                 drivingInstructor.Name = model.Name;
                 drivingInstructor.Email = model.Email;
                 drivingInstructor.PhoneNumber = model.PhoneNumber;
-<<<<<<< HEAD
                 drivingInstructor.Category = model.Category;
-                await context.SaveChangesAsync();
-=======
-                drivingInstructor.Address = model.Address;
                 drivingInstructor.Category = (Driving_School_DB.Enums.Categories)model.Category;
                 await _drivingInstructorService.UpdateDrivingInstructorAsync(drivingInstructor);
->>>>>>> 0913d1eadbfc2abc1cbf24024c2809c973001b07
-
                 return RedirectToAction(nameof(Index));
             }
 
