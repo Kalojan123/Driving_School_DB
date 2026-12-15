@@ -1,6 +1,7 @@
 using Driving_School_Core.Interfaces;
 using Driving_School_Core.Services;
 using Driving_School_DB;
+using Driving_School_DB.Configurations;
 using Driving_School_DB.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +10,7 @@ namespace DrivingSchool
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -24,6 +25,34 @@ namespace DrivingSchool
             builder.Services.AddScoped<ICarService, CarService>();
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+
+            {
+
+                var services = scope.ServiceProvider;
+
+
+
+                var roleManager = services
+
+                    .GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+
+
+
+                var userManager = services
+
+                    .GetRequiredService<UserManager<User>>();
+
+
+
+                await IdentitySeeder.SeedRolesAsync(roleManager);
+
+
+
+                await IdentitySeeder.SeedAdminAsync(userManager, app.Configuration["Admin:Password"]!);
+
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

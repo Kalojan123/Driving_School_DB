@@ -27,7 +27,8 @@ namespace Driving_School_DB.Configurations
                     PhoneNumber = "1234567890",
                     Category = Enums.Categories.B,
                     RegisteredOn = DateTime.Now,
-                    IsGoneOff = false
+                    IsGoneOff = false,
+                    IsAccepted = true
                 },
                 new DrivingInstructor
                 {
@@ -37,7 +38,8 @@ namespace Driving_School_DB.Configurations
                     PhoneNumber = "0987654321",
                     Category = Enums.Categories.A,
                     RegisteredOn = DateTime.Now,
-                    IsGoneOff = false
+                    IsGoneOff = false,
+                    IsAccepted = true
                 }
             );
         }

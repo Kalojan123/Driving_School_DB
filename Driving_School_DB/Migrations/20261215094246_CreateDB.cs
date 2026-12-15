@@ -3,26 +3,16 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace Driving_School_DB.Migrations
 {
     /// <inheritdoc />
-    public partial class NewDB : Migration
+    public partial class CreateDB : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<Guid>(
-                name: "UserId",
-                table: "DrivingInstructors",
-                type: "uniqueidentifier",
-                nullable: true);
-
-            migrationBuilder.AddColumn<Guid>(
-                name: "UserId",
-                table: "Clients",
-                type: "uniqueidentifier",
-                nullable: true);
-
             migrationBuilder.CreateTable(
                 name: "AspNetRoles",
                 columns: table => new
@@ -62,6 +52,24 @@ namespace Driving_School_DB.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Cars",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Brand = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    Model = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    Color = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    Year = table.Column<int>(type: "int", nullable: false),
+                    LicensePlate = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false),
+                    Mileage = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Cars", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -170,47 +178,121 @@ namespace Driving_School_DB.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
-            migrationBuilder.UpdateData(
-                table: "Clients",
-                keyColumn: "Id",
-                keyValue: 1,
-                column: "UserId",
-                value: null);
+            migrationBuilder.CreateTable(
+                name: "DrivingInstructors",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Category = table.Column<int>(type: "int", nullable: false),
+                    RegisteredOn = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    IsGoneOff = table.Column<bool>(type: "bit", nullable: false),
+                    UserId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    IsAccepted = table.Column<bool>(type: "bit", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_DrivingInstructors", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_DrivingInstructors_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
 
-            migrationBuilder.UpdateData(
-                table: "Clients",
-                keyColumn: "Id",
-                keyValue: 2,
-                column: "UserId",
-                value: null);
+            migrationBuilder.CreateTable(
+                name: "Clients",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    FirstName = table.Column<string>(type: "nvarchar(15)", maxLength: 15, nullable: false),
+                    LastName = table.Column<string>(type: "nvarchar(15)", maxLength: 15, nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    DrivingInstructorId = table.Column<int>(type: "int", nullable: false),
+                    UserId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Clients", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Clients_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Clients_DrivingInstructors_DrivingInstructorId",
+                        column: x => x.DrivingInstructorId,
+                        principalTable: "DrivingInstructors",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
 
-            migrationBuilder.UpdateData(
+            migrationBuilder.CreateTable(
+                name: "DrivingInstructorsCars",
+                columns: table => new
+                {
+                    DrivingInstructorId = table.Column<int>(type: "int", nullable: false),
+                    CarId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_DrivingInstructorsCars", x => new { x.DrivingInstructorId, x.CarId });
+                    table.ForeignKey(
+                        name: "FK_DrivingInstructorsCars_Cars_CarId",
+                        column: x => x.CarId,
+                        principalTable: "Cars",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_DrivingInstructorsCars_DrivingInstructors_DrivingInstructorId",
+                        column: x => x.DrivingInstructorId,
+                        principalTable: "DrivingInstructors",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.InsertData(
+                table: "Cars",
+                columns: new[] { "Id", "Brand", "Color", "LicensePlate", "Mileage", "Model", "Year" },
+                values: new object[,]
+                {
+                    { 1, "Toyota", "Red", "ABC123", 15000, "Corolla", 2020 },
+                    { 2, "Honda", "Blue", "XYZ789", 20000, "Civic", 2019 }
+                });
+
+            migrationBuilder.InsertData(
                 table: "DrivingInstructors",
-                keyColumn: "Id",
-                keyValue: 1,
-                columns: new[] { "RegisteredOn", "UserId" },
-                values: new object[] { new DateTime(2026, 12, 1, 8, 20, 50, 593, DateTimeKind.Local).AddTicks(7941), null });
+                columns: new[] { "Id", "Category", "Email", "IsAccepted", "IsGoneOff", "Name", "PhoneNumber", "RegisteredOn", "UserId" },
+                values: new object[,]
+                {
+                    { 1, 5, "email@mail.com", true, false, "John Doe", "1234567890", new DateTime(2026, 12, 15, 11, 42, 45, 661, DateTimeKind.Local).AddTicks(752), null },
+                    { 2, 4, "mail@email.com", true, false, "Jane Smith", "0987654321", new DateTime(2026, 12, 15, 11, 42, 45, 661, DateTimeKind.Local).AddTicks(813), null }
+                });
 
-            migrationBuilder.UpdateData(
-                table: "DrivingInstructors",
-                keyColumn: "Id",
-                keyValue: 2,
-                columns: new[] { "RegisteredOn", "UserId" },
-                values: new object[] { new DateTime(2026, 12, 1, 8, 20, 50, 593, DateTimeKind.Local).AddTicks(8007), null });
-
-            migrationBuilder.CreateIndex(
-                name: "IX_DrivingInstructors_UserId",
-                table: "DrivingInstructors",
-                column: "UserId",
-                unique: true,
-                filter: "[UserId] IS NOT NULL");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Clients_UserId",
+            migrationBuilder.InsertData(
                 table: "Clients",
-                column: "UserId",
-                unique: true,
-                filter: "[UserId] IS NOT NULL");
+                columns: new[] { "Id", "DrivingInstructorId", "Email", "FirstName", "LastName", "PhoneNumber", "UserId" },
+                values: new object[,]
+                {
+                    { 1, 1, "email@gmail.com", "Alice", "Johnson", "1234567890", null },
+                    { 2, 2, "mail@gmail.com", "Bob", "Smith", "1324657890", null }
+                });
+
+            migrationBuilder.InsertData(
+                table: "DrivingInstructorsCars",
+                columns: new[] { "CarId", "DrivingInstructorId" },
+                values: new object[,]
+                {
+                    { 1, 1 },
+                    { 2, 2 }
+                });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
@@ -251,34 +333,34 @@ namespace Driving_School_DB.Migrations
                 unique: true,
                 filter: "[NormalizedUserName] IS NOT NULL");
 
-            migrationBuilder.AddForeignKey(
-                name: "FK_Clients_AspNetUsers_UserId",
+            migrationBuilder.CreateIndex(
+                name: "IX_Clients_DrivingInstructorId",
+                table: "Clients",
+                column: "DrivingInstructorId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Clients_UserId",
                 table: "Clients",
                 column: "UserId",
-                principalTable: "AspNetUsers",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                unique: true,
+                filter: "[UserId] IS NOT NULL");
 
-            migrationBuilder.AddForeignKey(
-                name: "FK_DrivingInstructors_AspNetUsers_UserId",
+            migrationBuilder.CreateIndex(
+                name: "IX_DrivingInstructors_UserId",
                 table: "DrivingInstructors",
                 column: "UserId",
-                principalTable: "AspNetUsers",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                unique: true,
+                filter: "[UserId] IS NOT NULL");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_DrivingInstructorsCars_CarId",
+                table: "DrivingInstructorsCars",
+                column: "CarId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropForeignKey(
-                name: "FK_Clients_AspNetUsers_UserId",
-                table: "Clients");
-
-            migrationBuilder.DropForeignKey(
-                name: "FK_DrivingInstructors_AspNetUsers_UserId",
-                table: "DrivingInstructors");
-
             migrationBuilder.DropTable(
                 name: "AspNetRoleClaims");
 
@@ -295,40 +377,22 @@ namespace Driving_School_DB.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
+                name: "Clients");
+
+            migrationBuilder.DropTable(
+                name: "DrivingInstructorsCars");
+
+            migrationBuilder.DropTable(
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
+                name: "Cars");
+
+            migrationBuilder.DropTable(
+                name: "DrivingInstructors");
+
+            migrationBuilder.DropTable(
                 name: "AspNetUsers");
-
-            migrationBuilder.DropIndex(
-                name: "IX_DrivingInstructors_UserId",
-                table: "DrivingInstructors");
-
-            migrationBuilder.DropIndex(
-                name: "IX_Clients_UserId",
-                table: "Clients");
-
-            migrationBuilder.DropColumn(
-                name: "UserId",
-                table: "DrivingInstructors");
-
-            migrationBuilder.DropColumn(
-                name: "UserId",
-                table: "Clients");
-
-            migrationBuilder.UpdateData(
-                table: "DrivingInstructors",
-                keyColumn: "Id",
-                keyValue: 1,
-                column: "RegisteredOn",
-                value: new DateTime(2026, 11, 24, 11, 31, 2, 229, DateTimeKind.Local).AddTicks(2058));
-
-            migrationBuilder.UpdateData(
-                table: "DrivingInstructors",
-                keyColumn: "Id",
-                keyValue: 2,
-                column: "RegisteredOn",
-                value: new DateTime(2026, 11, 24, 11, 31, 2, 229, DateTimeKind.Local).AddTicks(2113));
         }
     }
 }

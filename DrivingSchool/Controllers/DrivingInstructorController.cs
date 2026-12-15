@@ -3,10 +3,12 @@ using Driving_School_DB;
 using Driving_School_DB.Entities;
 using DrivingSchool.ViewModels.DrivingInstructor;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+using Driving_School_DB.Enums;
 
 namespace DrivingSchool.Controllers
 {
+    [Authorize]
     public class DrivingInstructorController : Controller
     {
         private readonly IDrivingInstructorService _drivingInstructorService;
@@ -14,6 +16,7 @@ namespace DrivingSchool.Controllers
         {
             _drivingInstructorService = drivingInstructorService;
         }
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var drivingInstructors = await _drivingInstructorService.GetAllDrivingInstructorsAsync();
@@ -33,8 +36,7 @@ namespace DrivingSchool.Controllers
             }
             return View(model);
         }
-
-
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             var drivingInstructor = await _drivingInstructorService.GetDrivingInstructorByIdAsync(id);
@@ -57,12 +59,12 @@ namespace DrivingSchool.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create(CreateVM model)
         {
@@ -73,9 +75,10 @@ namespace DrivingSchool.Controllers
                     Name = model.Name,                    
                     Email = model.Email,
                     PhoneNumber = model.PhoneNumber,
-                    Category = (Driving_School_DB.Enums.Categories)model.Category,
+                    Category = (Categories)model.Category,
                     RegisteredOn = DateTime.Now,
-                    IsGoneOff = false
+                    IsGoneOff = false,
+                    IsAccepted = true
                 };
 
                 await _drivingInstructorService.AddDrivingInstructorAsync(drivingInstructor);
@@ -84,7 +87,7 @@ namespace DrivingSchool.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id)
         {
             var drivingInstructor = await _drivingInstructorService.GetDrivingInstructorByIdAsync(id);
@@ -103,7 +106,7 @@ namespace DrivingSchool.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Edit(int id, EditVM model)
         {
@@ -132,7 +135,7 @@ namespace DrivingSchool.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var drivingInstructor = await _drivingInstructorService.GetDrivingInstructorByIdAsync(id);
@@ -150,7 +153,7 @@ namespace DrivingSchool.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id)

@@ -7,9 +7,11 @@ using DrivingSchool.ViewModels.Client;
 using System.Numerics;
 using Driving_School_DB.Entities;
 using Driving_School_Core.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace DrivingSchool.Controllers
 {
+    [Authorize]
     public class ClientController : Controller
     {
         private readonly IClientService _clientService;
@@ -19,7 +21,7 @@ namespace DrivingSchool.Controllers
             _clientService = clientService;
             _drivingInstructorService = drivingInstructorService;
         }
-
+        [AllowAnonymous]
         public async Task<IActionResult> Index(string? search, string? drivingInstructor, string? sortOrder)
         {
             var clients = await _clientService.GetAllClientsAsync(search, drivingInstructor, sortOrder);
@@ -39,6 +41,7 @@ namespace DrivingSchool.Controllers
 
             return View(model);
         }
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> GetFilteredClients(string? search, string? drivingInstructor, string? sortOrder)
         {
@@ -52,7 +55,7 @@ namespace DrivingSchool.Controllers
             }).ToList();
             return Json(result);
         }
-
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             var client = await _clientService.GetClientDetailsAsync(id);
@@ -74,7 +77,7 @@ namespace DrivingSchool.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create()
         {
             ViewBag.DrivingInstructors = new SelectList(
@@ -83,7 +86,7 @@ namespace DrivingSchool.Controllers
             "Name");
             return View();
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create(CreateVM model)
         {
@@ -109,7 +112,7 @@ namespace DrivingSchool.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id)
         {
             var client = await _clientService.GetClientByIdAsync(id);
@@ -135,7 +138,7 @@ namespace DrivingSchool.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Edit(int id, EditVM model)
         {
@@ -168,7 +171,7 @@ namespace DrivingSchool.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var client = await _clientService.GetClientByIdAsync(id);
@@ -187,7 +190,7 @@ namespace DrivingSchool.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id)

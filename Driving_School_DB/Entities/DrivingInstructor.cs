@@ -29,5 +29,6 @@ namespace Driving_School_DB.Entities
         public ICollection<DrivingInstructorsCars> DrivingInstructorsCars { get; set; } = new List<DrivingInstructorsCars>();
         public Guid? UserId { get; set; }
         public User? User { get; set; }
+        public bool IsAccepted { get; set; } = false;
     }
 }

@@ -161,6 +161,9 @@ namespace Driving_School_DB.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsAccepted")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsGoneOff")
                         .HasColumnType("bit");
 
@@ -193,20 +196,22 @@ namespace Driving_School_DB.Migrations
                             Id = 1,
                             Category = 5,
                             Email = "email@mail.com",
+                            IsAccepted = true,
                             IsGoneOff = false,
                             Name = "John Doe",
                             PhoneNumber = "1234567890",
-                            RegisteredOn = new DateTime(2026, 12, 8, 15, 6, 43, 891, DateTimeKind.Local).AddTicks(874)
+                            RegisteredOn = new DateTime(2026, 12, 15, 11, 42, 45, 661, DateTimeKind.Local).AddTicks(752)
                         },
                         new
                         {
                             Id = 2,
                             Category = 4,
                             Email = "mail@email.com",
+                            IsAccepted = true,
                             IsGoneOff = false,
                             Name = "Jane Smith",
                             PhoneNumber = "0987654321",
-                            RegisteredOn = new DateTime(2026, 12, 8, 15, 6, 43, 891, DateTimeKind.Local).AddTicks(921)
+                            RegisteredOn = new DateTime(2026, 12, 15, 11, 42, 45, 661, DateTimeKind.Local).AddTicks(813)
                         });
                 });
 

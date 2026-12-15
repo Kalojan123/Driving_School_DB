@@ -1,12 +1,14 @@
 ﻿using Driving_School_Core.Interfaces;
 using Driving_School_DB.Entities;
 using DrivingSchool.ViewModels.Car;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Data;
 
 namespace DrivingSchool.Controllers
 {
+    [Authorize(Roles = "Admin,Driving instructor")]
     public class CarController : Controller
     {
         private readonly ICarService _carService;

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Driving_School_DB.Migrations
 {
     [DbContext(typeof(DrivingSchoolDbContext))]
-    [Migration("20261201062051_NewDB")]
-    partial class NewDB
+    [Migration("20261215094246_CreateDB")]
+    partial class CreateDB
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -157,16 +157,15 @@ namespace Driving_School_DB.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Address")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<int>("Category")
                         .HasColumnType("int");
 
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsAccepted")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("IsGoneOff")
                         .HasColumnType("bit");
@@ -198,24 +197,24 @@ namespace Driving_School_DB.Migrations
                         new
                         {
                             Id = 1,
-                            Address = "123 Main St",
                             Category = 5,
                             Email = "email@mail.com",
+                            IsAccepted = true,
                             IsGoneOff = false,
                             Name = "John Doe",
                             PhoneNumber = "1234567890",
-                            RegisteredOn = new DateTime(2026, 12, 1, 8, 20, 50, 593, DateTimeKind.Local).AddTicks(7941)
+                            RegisteredOn = new DateTime(2026, 12, 15, 11, 42, 45, 661, DateTimeKind.Local).AddTicks(752)
                         },
                         new
                         {
                             Id = 2,
-                            Address = "456 Elm St",
                             Category = 4,
                             Email = "mail@email.com",
+                            IsAccepted = true,
                             IsGoneOff = false,
                             Name = "Jane Smith",
                             PhoneNumber = "0987654321",
-                            RegisteredOn = new DateTime(2026, 12, 1, 8, 20, 50, 593, DateTimeKind.Local).AddTicks(8007)
+                            RegisteredOn = new DateTime(2026, 12, 15, 11, 42, 45, 661, DateTimeKind.Local).AddTicks(813)
                         });
                 });
 
